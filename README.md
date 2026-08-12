@@ -8,11 +8,20 @@ Pairs with the `rollbar-test-frontend` repo, which has buttons that call these e
 
 ```bash
 npm install
-cp .env.example .env   # then paste in your post_server_item token
 npm start
 ```
 
 The server listens on `http://localhost:3000`.
+
+Set `ROLLBAR_ACCESS_TOKEN` and `ROLLBAR_ENVIRONMENT` in your environment or a local `.env`
+file to configure Rollbar.
+
+Intentional bug endpoints are disabled by default and return `404` with
+`{"error":"Not found"}`. Enable them only for controlled local or demo use:
+
+```bash
+ENABLE_BUG_ENDPOINTS=true npm start
+```
 
 ## Endpoints
 
@@ -24,6 +33,8 @@ The server listens on `http://localhost:3000`.
 | `GET /api/messages` | Returns sample JSON |
 
 ### Intentional bugs
+
+These endpoints require `ENABLE_BUG_ENDPOINTS=true`.
 
 | Endpoint | Behavior |
 |---|---|

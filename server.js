@@ -28,6 +28,7 @@ const rollbar = new Rollbar({
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const bugEndpointsEnabled = process.env.ENABLE_BUG_ENDPOINTS?.toLowerCase() === 'true';
 
 app.use(cors());
 app.use(express.json());
@@ -54,6 +55,15 @@ app.get('/api/messages', (req, res) => {
 });
 
 // ---------- Intentional bugs ----------
+
+app.use('/api/bugs', (req, res, next) => {
+  if (bugEndpointsEnabled) {
+    next();
+    return;
+  }
+
+  res.status(404).json({ error: 'Not found' });
+});
 
 // Synchronous throw — caught by Express, reported by the Rollbar error handler middleware
 app.get('/api/bugs/throw', (req, res) => {
